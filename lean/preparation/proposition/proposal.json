@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take $t$ to be an indeterminate. For $n\\ge0$, let $M_n(t)$ be the total weight of paths of $n$ steps from $(0,0)$ to $(n,0)$ that stay at nonnegative height. Up and down steps $(1,\\pm1)$ have weight $1$. Every horizontal step $(1,0)$ has weight $t$, including at height zero. Writing $M_{n,k}$ for the corresponding weights for endpoint $(n,k)$, set $M_{0,k}=[k=0]$ and $M_{n,k}=0$ for $k<0$.",
+      "id": "weighted-paths",
+      "lean_fragment": "/-- Coefficient ring in the horizontal step weight `t`. -/\nabbrev CiglerHankelGeneratingDenominator.Coeff := ℤ[X]\n\nopen CiglerHankelGeneratingDenominator\n\n/-- The weight of Motzkin paths of length `n` ending at height `k`. -/\nnoncomputable def CiglerHankelGeneratingDenominator.motzkin : ℕ → ℕ → Coeff\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      (if k = 0 then 0 else motzkin n (k - 1)) + X * motzkin n k + motzkin n (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m,n\\ge0$ use the height-zero moments $M_n=M_{n,0}$ and set\n\n$$\nd_m(n,t)=\\det\\!\\big(M_{m+i+j}(t)\\big)_{0\\le i,j<n},\n\\qquad d_m(0,t)=1,\\qquad\nD_m(x,t)=\\sum_{n\\ge0}d_m(n,t)x^n.\n$$",
+      "id": "hankel-and-series",
+      "lean_fragment": "/-- The size-`n` Hankel determinant of the height-zero column shifted by `m`. -/\nnoncomputable def CiglerHankelGeneratingDenominator.hankelDet (m n : ℕ) : Coeff :=\n  (Matrix.of fun i j : Fin n => motzkin (m + i + j) 0).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the Lucas polynomials and their associated factors by\n\n$$\nL_0(t)=2,\\qquad L_1(t)=t,\\qquad L_{r+2}(t)=tL_{r+1}(t)-L_r(t)\\quad(r\\ge0).\n$$\n$$\nA_0(x,t)=1-x,\\qquad A_r(x,t)=x^2-L_r(t)x+1\\quad(r>0),",
+      "id": "lucas-factors",
+      "lean_fragment": "noncomputable def CiglerHankelGeneratingDenominator.lucas : ℕ → Coeff\n  | 0 => 2\n  | 1 => X\n  | r + 2 => X * lucas (r + 1) - lucas r\n\n/-- The Lucas factor `A_r(x,t)` of equation (1.19). -/\nnoncomputable def CiglerHankelGeneratingDenominator.factorA (r : ℕ) : Coeff[X] :=\n  if r = 0 then 1 - X else 1 - C (lucas r) * X + X ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "h_m(x,t)=\\prod_{j=0}^{\\lfloor m/2\\rfloor}A_{m-2j}(x,t)^{\\binom mj}.",
+      "id": "binomial-denominator",
+      "lean_fragment": "noncomputable def CiglerHankelGeneratingDenominator.denominator (m : ℕ) : Coeff[X] :=\n  ∏ j ∈ Finset.range (m / 2 + 1), factorA (m - 2 * j) ^ m.choose j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $m>0$, prove that there is a polynomial $R_m(x,t)\\in\\mathbb Z[t][x]$ such that\n\n$$\nh_m(x,t)D_m(x,t)=R_m(x,t)\n$$\nin $\\mathbb Z[t]\\llbracket x\\rrbracket$. Equivalently, $D_m(x,t)=R_m(x,t)/h_m(x,t)$, since $h_m(0,t)=1$. The displayed product supplies a denominator and allows cancellation. The separate case $m=0$ is $D_0(x,t)=1/(1-x)$.",
+      "id": "polynomial-numerator",
+      "lean_fragment": "/-- Cigler's Theorem 1.1, equation (1.20), in `ℤ[t]⟦x⟧`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m → ∃ R : Coeff[X],\n    (R : PowerSeries Coeff) = (denominator m : PowerSeries Coeff) * PowerSeries.mk (hankelDet m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-cd7358255e2f212c8e3c4f18d36c3d767e744fcc",
+  "reading": {
+    "en": {
+      "contribution": "For every positive shift the paper gives an explicit binomial-exponent Lucas denominator and an integral polynomial numerator. Its denominator is a formal-series unit and is a prescribed common denominator.",
+      "credit": "Johann Cigler states Theorem 1.1 in arXiv:2204.09910v4 and explicitly credits Christian Krattenthaler, arXiv:2101.04225v5, Corollary 9. The fixed TrureTuring result proves the stronger boundary-weighted polynomiality identity. Identifying the weights and adding the excess factors yields this theorem.",
+      "motivation": "The shifted height-zero Motzkin Hankel sequence has a constant-coefficient recurrence in determinant size with the horizontal weight still symbolic.",
+      "statement": "Define the Lucas polynomials and their associated factors by\n\n$$\nL_0(t)=2,\\qquad L_1(t)=t,\\qquad L_{r+2}(t)=tL_{r+1}(t)-L_r(t)\\quad(r\\ge0).\n$$\n$$\nA_0(x,t)=1-x,\\qquad A_r(x,t)=x^2-L_r(t)x+1\\quad(r>0),\\qquad\nh_m(x,t)=\\prod_{j=0}^{\\lfloor m/2\\rfloor}A_{m-2j}(x,t)^{\\binom mj}.\n$$\nFor every integer $m>0$, prove that there is a polynomial $R_m(x,t)\\in\\mathbb Z[t][x]$ such that\n\n$$\nh_m(x,t)D_m(x,t)=R_m(x,t)\n$$\nin $\\mathbb Z[t]\\llbracket x\\rrbracket$. Equivalently, $D_m(x,t)=R_m(x,t)/h_m(x,t)$, since $h_m(0,t)=1$. The displayed product supplies a denominator and allows cancellation. The separate case $m=0$ is $D_0(x,t)=1/(1-x)$.\n",
+      "title": "Cigler’s Theorem 1.1 on the denominator of Motzkin Hankel generating functions"
+    },
+    "zh": {
+      "contribution": "对每个正移位，原文给出带二项式指数的显式 Lucas 分母及整系数多项式分子。该分母的常数项为 1，允许约去公因子。",
+      "credit": "Johann Cigler 在 arXiv:2204.09910v4 的定理 1.1 中陈述该结论，并明确援引 Christian Krattenthaler 的 arXiv:2101.04225v5 推论 9。固定的 TrureTuring 定理给出更强的边界加权多项式恒等式，令两权重相等并乘以所差因子即可得到本题。",
+      "motivation": "高度零列的移位 Motzkin Hankel 行列式关于矩阵阶数满足常系数递推，横步权重保留为不定元。",
+      "statement": "定义 Lucas 多项式及相应的因子。\n\n$$\nL_0(t)=2,\\qquad L_1(t)=t,\\qquad L_{r+2}(t)=tL_{r+1}(t)-L_r(t)\\quad(r\\ge0).\n$$\n$$\nA_0(x,t)=1-x,\\qquad A_r(x,t)=x^2-L_r(t)x+1\\quad(r>0),\\qquad\nh_m(x,t)=\\prod_{j=0}^{\\lfloor m/2\\rfloor}A_{m-2j}(x,t)^{\\binom mj}.\n$$\n对每个整数 $m>0$，证明存在 $R_m(x,t)\\in\\mathbb Z[t][x]$，使得\n\n$$\nh_m(x,t)D_m(x,t)=R_m(x,t)\n$$\n在 $\\mathbb Z[t]\\llbracket x\\rrbracket$ 中成立。由于 $h_m(0,t)=1$，这等价于 $D_m(x,t)=R_m(x,t)/h_m(x,t)$。所列乘积给出一个分母，允许约去公因子。原文单列 $m=0$ 的公式 $D_0(x,t)=1/(1-x)$。",
+      "title": "Cigler 定理 1.1：Motzkin 路径的 Hankel 行列式生成函数分母"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-021029-1DE8-CiglerMotzkinHankelGeneratingDenominator",
+  "review_scope": {
+    "boundary_cases": "The definition at length zero and the empty determinant give the series constant coefficient 1. The factor at r=0 is 1−x. Theorem 1.1 takes m>0 and (1.12) supplies the separate zero-shift formula.",
+    "correspondence": {
+      "conclusion": "The prescribed binomial product times the formal series is an integer polynomial in t and x.",
+      "correspondence": "The positive-index Lucas factors pair reciprocal roots, and the zero-index linear factor accounts for the central word class. Every power and product bound matches. Clearing the unit denominator gives the equivalent formal equality.",
+      "definitions": "The last-step recurrence implements the weighted nonnegative paths in (1.1). The determinant and series match (1.4) and (1.11). The Lucas seeds, recurrence and grouped factors match (1.16) and (1.19).",
+      "hypotheses": "Every positive integer shift m, a single symbolic horizontal weight t, and the height-zero moment sequence.",
+      "reviewer": "site-review-VQttBriavHvNSpKCotVASnY4QkVdE3WmPA5suRka248",
+      "scope": "Theorem 1.1 concerns the zero-height column with uniform horizontal weight and binomial exponents. Equations (1.21)–(1.22), Conjectures 1.2–1.4, 2.1–2.2, 3.1–3.3 and minimal-denominator questions have separate conditions or conclusions.",
+      "source_statement": "Johann Cigler, arXiv:2204.09910v4, p. 4, the conjecture paragraph after the Lucas root formulas, and p. 5, Theorem 1.1, equations (1.19)–(1.20). The source explicitly records the written solution."
+    },
+    "dependencies": "Cigler v4 pp. 1–5. Krattenthaler v5 Corollary 9 and Remark (2) give the written proof by d=m, s_i=t, t_i=1 and x_i=0. The frozen Lean target uses Mathlib. The independently checked proof invokes the pinned TrureTuring result.",
+    "domains": "Lengths, endpoint heights, determinant sizes and shifts are natural numbers. Coeff = ℤ[t], with the outer polynomial and series variable x.",
+    "nonvacuity": "Every denominator factor has constant coefficient 1, so clearing the denominator in the formal power series ring is equivalent to the original quotient. The n=0 determinant gives numerator constant coefficient 1.",
+    "preparer": "site-publication-cd7358255e2f212c8e3c4f18d36c3d767e744fcc",
+    "reviewer": "site-review-VQttBriavHvNSpKCotVASnY4QkVdE3WmPA5suRka248",
+    "source_sha256": "e8c1caeefa5d5c4ca06f52ddd7710f20228450d20936705116074db74262add8",
+    "target_digest": "9610924c26489b64883c9671f3330979ae534d331a3bb7b8f58c5a28d65fa793"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "§1.1, pp. 4–5, the paragraph beginning “This leads to the conjecture that” and Theorem 1.1, (1.19)–(1.20). 第 1.1 节第 4–5 页，二元字分母乘积、式 (1.19)–(1.20) 及定理 1.1。",
+    "path": "README.md",
+    "prior_credit": "Cigler states the result as Theorem 1.1 and credits Christian Krattenthaler, arXiv:2101.04225v5, §8, Corollary 9. In the notation of Corollary 9, set d = m, s_i = t (Cigler’s horizontal weight), t_i = 1 for all i, and x_i = 0 for all i. The scaled determinant is then the height-zero Hankel determinant d_m(n,t). The reciprocal tensor-product characteristic polynomial is the displayed h_m. Remark (2) gives the recurrence from n = 2^m onward, so h_m D_m is an integer polynomial. Equation (1.12) gives the unshifted case.",
+    "revision": "cd7358255e2f212c8e3c4f18d36c3d767e744fcc",
+    "sha256": "e8c1caeefa5d5c4ca06f52ddd7710f20228450d20936705116074db74262add8"
+  },
+  "source_digest": "e8c1caeefa5d5c4ca06f52ddd7710f20228450d20936705116074db74262add8",
+  "sources": {
+    "README.md": {
+      "sha256": "e8c1caeefa5d5c4ca06f52ddd7710f20228450d20936705116074db74262add8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.PowerSeries.Basic\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- Coefficient ring in the horizontal step weight `t`. -/\nabbrev CiglerHankelGeneratingDenominator.Coeff := ℤ[X]\n\nopen CiglerHankelGeneratingDenominator\n\n/-- The weight of Motzkin paths of length `n` ending at height `k`. -/\nnoncomputable def CiglerHankelGeneratingDenominator.motzkin : ℕ → ℕ → Coeff\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      (if k = 0 then 0 else motzkin n (k - 1)) + X * motzkin n k + motzkin n (k + 1)\n\n/-- The size-`n` Hankel determinant of the height-zero column shifted by `m`. -/\nnoncomputable def CiglerHankelGeneratingDenominator.hankelDet (m n : ℕ) : Coeff :=\n  (Matrix.of fun i j : Fin n => motzkin (m + i + j) 0).det\n\nnoncomputable def CiglerHankelGeneratingDenominator.lucas : ℕ → Coeff\n  | 0 => 2\n  | 1 => X\n  | r + 2 => X * lucas (r + 1) - lucas r\n\n/-- The Lucas factor `A_r(x,t)` of equation (1.19). -/\nnoncomputable def CiglerHankelGeneratingDenominator.factorA (r : ℕ) : Coeff[X] :=\n  if r = 0 then 1 - X else 1 - C (lucas r) * X + X ^ 2\n\nnoncomputable def CiglerHankelGeneratingDenominator.denominator (m : ℕ) : Coeff[X] :=\n  ∏ j ∈ Finset.range (m / 2 + 1), factorA (m - 2 * j) ^ m.choose j\n\n/-- Cigler's Theorem 1.1, equation (1.20), in `ℤ[t]⟦x⟧`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m → ∃ R : Coeff[X],\n    (R : PowerSeries Coeff) = (denominator m : PowerSeries Coeff) * PowerSeries.mk (hankelDet m)\n",
+    "state": "preparing",
+    "target_digest": "9610924c26489b64883c9671f3330979ae534d331a3bb7b8f58c5a28d65fa793"
+  },
+  "target_id": "proposition"
+}
