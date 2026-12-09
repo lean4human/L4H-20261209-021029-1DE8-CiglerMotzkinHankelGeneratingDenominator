@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial value is the indicator of height zero, and the k = 0 branch omits the impossible last up step from height −1.",
+      "clause": "weighted-paths",
+      "conclusion": "Induction on length gives M_{n,k}(t) from (1.1).",
+      "definitions": "Coeff = ℤ[X] uses the inner polynomial variable for the common horizontal weight t. The successor recurrence sums the last up step, horizontal step, and down step.",
+      "dependencies": "Polynomial arithmetic and natural-number recursion.",
+      "hypotheses": "Paths begin at height zero, stay nonnegative, have unit up and down weights and a single horizontal weight t at every height.",
+      "nonvacuity": "The height-zero first moments are 1, t, and t²+1.",
+      "quantifiers": "All natural lengths n and endpoint heights k.",
+      "scope_and_credit": "Cigler v4 p. 1, equation (1.1), and the common horizontal-weight convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant on Fin 0 is 1, so the series starts with constant coefficient 1.",
+      "clause": "hankel-and-series",
+      "conclusion": "The determinant is d_m(n,t) in (1.4) and its coefficients define (1.11).",
+      "definitions": "Matrix.of forms exactly the Hankel matrix with entries M_{m+i+j,0}(t). The generating series is PowerSeries.mk (hankelDet m).",
+      "dependencies": "Mathlib Matrix.det and PowerSeries.mk.",
+      "hypotheses": "Endpoint height is zero, and the same indeterminate t is used throughout.",
+      "nonvacuity": "At n = 1 the determinant is the moment M_m(t).",
+      "quantifiers": "All natural shifts m and sizes n, with i,j in Fin n.",
+      "scope_and_credit": "Cigler v4 pp. 2–3, equations (1.4) and (1.11).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A_0 = 1−x and A_1 = 1−tx+x².",
+      "clause": "lucas-factors",
+      "conclusion": "factorA r equals A_r(x,t) from (1.19). Addition commutes, giving the positive-index quadratic in the order used by the source.",
+      "definitions": "The Lucas recurrence has seeds 2 and t. The outer polynomial variable X encodes x, with C (lucas r) lifting the inner coefficient.",
+      "dependencies": "Mathlib polynomial ring and recursion.",
+      "hypotheses": "The common weight remains an indeterminate in the integer polynomial ring.",
+      "nonvacuity": "Every factor has constant term 1, including the linear central factor.",
+      "quantifiers": "Every natural r, with separate r = 0 and r > 0 factors.",
+      "scope_and_credit": "Cigler v4 pp. 4–5, equations (1.16) and (1.19).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For even m the final factor has index zero and exponent choose(m,m/2). For odd m the final factor has index one.",
+      "clause": "binomial-denominator",
+      "conclusion": "The product agrees with the grouped denominator following (1.19), whose multiplicities come from the 2^m binary words.",
+      "definitions": "Finset.range (m / 2 + 1) implements inclusive product bounds. Nat.choose computes the binomial exponent.",
+      "dependencies": "Finset.prod, Nat.choose, factorA.",
+      "hypotheses": "Each factor index m−2j is nonnegative by the range restriction.",
+      "nonvacuity": "At m=1 the only factor is A_1. At m=2 the product is A_2 A_0².",
+      "quantifiers": "All natural m, with j from 0 through floor(m/2) inclusive.",
+      "scope_and_credit": "Cigler v4 pp. 4–5, binary-word paragraph and formula following (1.19).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source gives the m=0 formula separately in (1.12). The target covers precisely the positive shifts in Theorem 1.1. Even and odd shifts and repeated-root specializations follow in the integer polynomial ring.",
+      "clause": "polynomial-numerator",
+      "conclusion": "Existence of R=h_m D_m is exactly equation (1.20) since h_m(0,t)=1. The prescribed denominator permits cancellation.",
+      "definitions": "PowerSeries.mk forms D_m, and polynomial coercions put R and h_m in the same formal power series ring.",
+      "dependencies": "Mathlib formal power series and polynomial inclusion.",
+      "hypotheses": "The weight t is symbolic, the determinant uses the zero-height column, and m is positive.",
+      "nonvacuity": "The numerator constant coefficient is 1, and h_m is a formal-series unit. No exact numerator degree or coprimality is required by Theorem 1.1.",
+      "quantifiers": "For each m > 0 there exists a polynomial R in x over ℤ[t], and the equality holds coefficientwise at every natural n.",
+      "scope_and_credit": "Cigler v4 Theorem 1.1, p. 5, credits Krattenthaler v5 Corollary 9, pp. 24–27. The independent Lean proof specializes a stronger two-weight identity at s=t and multiplies by the extra factors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f36ba945e43d8eaa744885bd370d8fbf3bc472c1dcaa6e4fa87c68dcd664eaab",
+  "repository": "lean4human/L4H-20261209-021029-1DE8-CiglerMotzkinHankelGeneratingDenominator",
+  "reviewer_operation": "site-review-VQttBriavHvNSpKCotVASnY4QkVdE3WmPA5suRka248",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v4 text on pp. 4–5 explicitly credits Krattenthaler and states Theorem 1.1 for m>0, with R_m in ℤ[x,t]. Corollary 9 specializes with d=m, s_i=t, t_i=1, x_i=0, so the scaling is 1 and its tensor-product characteristic polynomial reverses to the displayed product. Polynomiality over ℚ(t) descends coefficientwise to ℤ[t]. The v1 text states a distinct stronger column conjecture with smaller exponents. The two publication languages and frozen target agree with v4, including the empty determinant and zero-index factor. The m=0 identity is separate. The checked catalog and sibling requests show separate claims. The frozen target compiles with the official upstream pinned to 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2, and the complete solution independently compiles with only standard Lean axioms.",
+  "source_digest": "e8c1caeefa5d5c4ca06f52ddd7710f20228450d20936705116074db74262add8",
+  "target_id": "proposition"
+}

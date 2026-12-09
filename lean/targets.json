@@ -24,6 +24,30 @@
           "value": "显式分母给出每个正移位的 Hankel 行列式关于矩阵阶数的常系数递推，并保留横步权重这个不定元。"
         }
       },
+      "review": {
+        "boundary_cases": "The definition at length zero and the empty determinant give the series constant coefficient 1. The factor at r=0 is 1−x. Theorem 1.1 takes m>0 and (1.12) supplies the separate zero-shift formula.",
+        "correspondence": {
+          "conclusion": "The prescribed binomial product times the formal series is an integer polynomial in t and x.",
+          "correspondence": "The positive-index Lucas factors pair reciprocal roots, and the zero-index linear factor accounts for the central word class. Every power and product bound matches. Clearing the unit denominator gives the equivalent formal equality.",
+          "definitions": "The last-step recurrence implements the weighted nonnegative paths in (1.1). The determinant and series match (1.4) and (1.11). The Lucas seeds, recurrence and grouped factors match (1.16) and (1.19).",
+          "hypotheses": "Every positive integer shift m, a single symbolic horizontal weight t, and the height-zero moment sequence.",
+          "reviewer": "site-review-VQttBriavHvNSpKCotVASnY4QkVdE3WmPA5suRka248",
+          "scope": "Theorem 1.1 concerns the zero-height column with uniform horizontal weight and binomial exponents. Equations (1.21)–(1.22), Conjectures 1.2–1.4, 2.1–2.2, 3.1–3.3 and minimal-denominator questions have separate conditions or conclusions.",
+          "source_statement": "Johann Cigler, arXiv:2204.09910v4, p. 4, the conjecture paragraph after the Lucas root formulas, and p. 5, Theorem 1.1, equations (1.19)–(1.20). The source explicitly records the written solution."
+        },
+        "dependencies": "Cigler v4 pp. 1–5. Krattenthaler v5 Corollary 9 and Remark (2) give the written proof by d=m, s_i=t, t_i=1 and x_i=0. The frozen Lean target uses Mathlib. The independently checked proof invokes the pinned TrureTuring result.",
+        "domains": "Lengths, endpoint heights, determinant sizes and shifts are natural numbers. Coeff = ℤ[t], with the outer polynomial and series variable x.",
+        "evidence": {
+          "audit_sha256": "3a61d2434c7dad4d7a07a18a0750a741fa3bfe8bab45135e99551f8cae3f9b69",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f36ba945e43d8eaa744885bd370d8fbf3bc472c1dcaa6e4fa87c68dcd664eaab"
+        },
+        "nonvacuity": "Every denominator factor has constant coefficient 1, so clearing the denominator in the formal power series ring is equivalent to the original quotient. The n=0 determinant gives numerator constant coefficient 1.",
+        "preparer": "site-publication-cd7358255e2f212c8e3c4f18d36c3d767e744fcc",
+        "reviewer": "site-review-VQttBriavHvNSpKCotVASnY4QkVdE3WmPA5suRka248",
+        "source_sha256": "e8c1caeefa5d5c4ca06f52ddd7710f20228450d20936705116074db74262add8",
+        "target_digest": "9610924c26489b64883c9671f3330979ae534d331a3bb7b8f58c5a28d65fa793"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "cd7358255e2f212c8e3c4f18d36c3d767e744fcc",
         "sha256": "e8c1caeefa5d5c4ca06f52ddd7710f20228450d20936705116074db74262add8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9610924c26489b64883c9671f3330979ae534d331a3bb7b8f58c5a28d65fa793"
     }
   }
