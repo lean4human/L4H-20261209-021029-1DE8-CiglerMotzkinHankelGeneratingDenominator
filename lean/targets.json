@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-021029-1DE8-CiglerMotzkinHankelGeneratingDenominator",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Define the Lucas polynomials and their associated factors by\n\n$$\nL_0(t)=2,\\qquad L_1(t)=t,\\qquad L_{r+2}(t)=tL_{r+1}(t)-L_r(t)\\quad(r\\ge0).\n$$\n$$\nA_0(x,t)=1-x,\\qquad A_r(x,t)=x^2-L_r(t)x+1\\quad(r>0),\\qquad\nh_m(x,t)=\\prod_{j=0}^{\\lfloor m/2\\rfloor}A_{m-2j}(x,t)^{\\binom mj}.\n$$\nFor every integer $m>0$, prove that there is a polynomial $R_m(x,t)\\in\\mathbb Z[t][x]$ such that\n\n$$\nh_m(x,t)D_m(x,t)=R_m(x,t)\n$$\nin $\\mathbb Z[t]\\llbracket x\\rrbracket$. Equivalently, $D_m(x,t)=R_m(x,t)/h_m(x,t)$, since $h_m(0,t)=1$. The displayed product supplies a denominator and allows cancellation. The separate case $m=0$ is $D_0(x,t)=1/(1-x)$.\n",
+          "title": "Cigler’s Theorem 1.1 on the denominator of Motzkin Hankel generating functions",
+          "value": "The explicit denominator gives a constant-coefficient recurrence in the determinant size for every positive shift, with the horizontal weight retained symbolically."
+        },
+        "zh": {
+          "statement": "定义 Lucas 多项式及相应的因子。\n\n$$\nL_0(t)=2,\\qquad L_1(t)=t,\\qquad L_{r+2}(t)=tL_{r+1}(t)-L_r(t)\\quad(r\\ge0).\n$$\n$$\nA_0(x,t)=1-x,\\qquad A_r(x,t)=x^2-L_r(t)x+1\\quad(r>0),\\qquad\nh_m(x,t)=\\prod_{j=0}^{\\lfloor m/2\\rfloor}A_{m-2j}(x,t)^{\\binom mj}.\n$$\n对每个整数 $m>0$，证明存在 $R_m(x,t)\\in\\mathbb Z[t][x]$，使得\n\n$$\nh_m(x,t)D_m(x,t)=R_m(x,t)\n$$\n在 $\\mathbb Z[t]\\llbracket x\\rrbracket$ 中成立。由于 $h_m(0,t)=1$，这等价于 $D_m(x,t)=R_m(x,t)/h_m(x,t)$。所列乘积给出一个分母，允许约去公因子。原文单列 $m=0$ 的公式 $D_0(x,t)=1/(1-x)$。",
+          "title": "Cigler 定理 1.1：Motzkin 路径的 Hankel 行列式生成函数分母",
+          "value": "显式分母给出每个正移位的 Hankel 行列式关于矩阵阶数的常系数递推，并保留横步权重这个不定元。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "§1.1, pp. 4–5, the paragraph beginning “This leads to the conjecture that” and Theorem 1.1, (1.19)–(1.20). 第 1.1 节第 4–5 页，二元字分母乘积、式 (1.19)–(1.20) 及定理 1.1。",
+        "path": "README.md",
+        "prior_credit": "Cigler states the result as Theorem 1.1 and credits Christian Krattenthaler, arXiv:2101.04225v5, §8, Corollary 9. In the notation of Corollary 9, set d = m, s_i = t (Cigler’s horizontal weight), t_i = 1 for all i, and x_i = 0 for all i. The scaled determinant is then the height-zero Hankel determinant d_m(n,t). The reciprocal tensor-product characteristic polynomial is the displayed h_m. Remark (2) gives the recurrence from n = 2^m onward, so h_m D_m is an integer polynomial. Equation (1.12) gives the unshifted case.",
+        "revision": "cd7358255e2f212c8e3c4f18d36c3d767e744fcc",
+        "sha256": "e8c1caeefa5d5c4ca06f52ddd7710f20228450d20936705116074db74262add8"
+      },
+      "state": "preparing",
+      "target_digest": "9610924c26489b64883c9671f3330979ae534d331a3bb7b8f58c5a28d65fa793"
+    }
+  }
 }
